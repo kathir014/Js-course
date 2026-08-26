@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>weather app</title>
+    <link rel="stylesheet" href="p2.css">
+    
+</head>
+<body>
+
+<div class="card">
+    <div class="search">
+        <input type="text" placeholder="enter the city"
+        spellcheck="false">
+        <button><img src="images/search.png" alt="search"></button>
+    </div>
+    <div class="weather">
+        <img src="images/rain.png" class="wether-icon">
+        <h1 class="temp">22°C</h1>
+        <h2 class="city">delhi</h2>
+        <div class="details">
+            <div class="col">
+                <img src="images/humidity.png">
+            <div>
+            <p class="humidity">50%</p>
+            <p>Humidity</p>
+        </div>
+    </div>
+    <div class="col">
+        <img src="images/wind.png">
+    <div>
+    <p class="wind">50km
+    </p>
+    <p>Wind speed</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<script>
+
+const apikey="5f572a7e2ef99197610ac786a76ad237";
+const apiurl="https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+const searchbox = document.querySelector(".search input");
+const searchbtn = document.querySelector(".search button");
+const wethericon = document.querySelector(".wether-icon");
+
+
+async function checkweathermap(city) {
+    const response=await fetch(apiurl+city+`&appid=${apikey}`);
+    var data=await response.json();
+    console.log(data);
+document.querySelector(".city").innerHTML=data.name;
+document.querySelector(".temp").innerHTML=Math.round(data.main.temp)+"°C";
+document.querySelector(".humidity").innerHTML=data.main.humidity+"%";
+document.querySelector(".wind").innerHTML=data.wind.speed+"km/h";
+if(data.weather[0].main =="Clouds"){
+    wethericon.src="images/clouds.png"
+
+}
+else if(data.weather[0].main =="Clear"){
+    wethericon.src="images/clear.png"
+
+}
+else if(data.weather[0].main =="Drizzle"){
+    wethericon.src="images/drizzle.png"
+
+}
+else if(data.weather[0].main =="Mist"){
+    wethericon.src="images/mist.png"
+
+}else if(data.weather[0].main =="Rain"){
+    wethericon.src="images/rain.png"
+
+}else if(data.weather[0].main =="Wind"){
+    wethericon.src="images/wind.png"
+
+}else if(data.weather[0].main =="Snow"){
+    wethericon.src="images/snow.png"
+}
+else if(data.weather[0].main =="Humidity"){
+    wethericon.src="images/humidity.png"
+
+}
+
+    
+}
+searchbtn.addEventListener("click",()=>{
+    checkweathermap(searchbox.value);
+    
+
+})
+
+</script>
+
+
+
+
+
+
+
+
+</body>
+</html>
